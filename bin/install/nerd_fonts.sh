@@ -31,45 +31,33 @@ else
 fi
 # ************************************************************************
 
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "${TMP_DIR}"' EXIT
+
+function install_font() {
+    local font="${1}"
+    local version="${2}"
+    local url="https://github.com/ryanoasis/nerd-fonts/releases/download/v${version}/${font}.tar.xz"
+    local archive="${TMP_DIR}/${font}.tar.xz"
+    local dest_dir="${TMP_DIR}/${font}"
+
+    echo "Downloading ${font} v${version}..."
+    curl -sSLf -o "${archive}" "${url}"
+
+    mkdir -p "${dest_dir}"
+    tar -xf "${archive}" -C "${dest_dir}"
+
+    sudo mkdir -p /usr/local/share/fonts/nerd-fonts/"${font}"
+    sudo cp "${dest_dir}"/*.ttf /usr/local/share/fonts/nerd-fonts/"${font}"/
+    sudo fc-cache -f /usr/local/share/fonts/nerd-fonts/"${font}" >/dev/null
+}
+
 function install_nerd_fonts() {
     local version="${1}"
 
-    maybe_install_apt_pkg "git" "*"
-
-    if [[ ! -d "${HOME}/.nerd_fonts" ]]; then
-        git clone \
-            https://github.com/ryanoasis/nerd-fonts.git \
-            --branch "v${version}" \
-            --depth 1 \
-            "${HOME}/.nerd_fonts"
-    else
-        pushd "${HOME}/.nerd_fonts" || exit
-        git checkout "v${version}" ||
-            (
-                popd || true
-                rm -rf "${HOME}/.nerd_fonts"
-                git clone \
-                    https://github.com/ryanoasis/nerd-fonts.git \
-                    --branch "v${version}" \
-                    --depth 1 \
-                    "${HOME}/.nerd_fonts"
-            ) &&
-            (
-                echo "Nerdfonts version v${version}already checked out"
-            )
-        popd || true
-        pushd "${HOME}/.nerd_fonts" || exit
-    fi
-    chmod +x install.sh
     for font in "${NERD_FONTS_FOR_INSTALLATION[@]}"; do
-        sudo ./install.sh \
-            --copy \
-            --ttf \
-            --clean \
-            --install-to-system-path \
-            "${font}"
+        install_font "${font}" "${version}"
     done
-    popd || exit
 
     echo "Nerd font installations complete"
 }

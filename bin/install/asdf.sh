@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 set -o errtrace
 
-ASDF_VERSION_FALLBACK=0.19.0
+ASDF_VERSION_FALLBACK=0.20.2
 BASE_URL=https://github.com/asdf-vm/asdf/releases/download
 
 # ******* Importing utils.sh as a source of common shell functions *******
@@ -29,11 +29,12 @@ fi
 function install_asdf() {
     local version="${1}"
 
-    maybe_install_apt_pkg "curl" "*"
-    maybe_install_apt_pkg "dirmngr" "*"
-    maybe_install_apt_pkg "gawk" "*"
-    maybe_install_apt_pkg "git" "*"
-    maybe_install_apt_pkg "gpg" "*"
+    maybe_install_apt_pkgs_with_versions \
+        curl "*" \
+        dirmngr "*" \
+        gawk "*" \
+        git "*" \
+        gpg "*"
 
     if [[ -d "${HOME}/.asdf" ]]; then
         pushd "${HOME}/.asdf" || exit
@@ -49,7 +50,7 @@ function install_asdf() {
 
     pushd "$(mktemp -d)" || true
     curl -L -o asdf.tar.gz \
-        "${BASE_URL}"/v0.19.0/asdf-v0.19.0-linux-amd64.tar.gz
+        "${BASE_URL}"/v"${version}"/asdf-v"${version}"-linux-amd64.tar.gz
     curl -L -o asdf.tar.gz.md5 \
         "${BASE_URL}"/v"${version}"/asdf-v"${version}"-linux-amd64.tar.gz.md5
     ACTUAL_HASH=$(md5sum asdf.tar.gz | awk '{print $1}')
