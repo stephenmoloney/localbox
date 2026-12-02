@@ -45,6 +45,18 @@ else
 fi
 # ****************************************************************************
 
+if [[ -d "${HOME}/.asdf/shims" && ":$PATH:" != *":${HOME}/.asdf/shims:"* ]]; then
+    export PATH="${HOME}/.asdf/shims:${PATH}"
+fi
+
+if ! command -v ruby >/dev/null 2>&1; then
+    # If the ruby plugin is already installed, its shim may be missing or stale.
+    if asdf plugin list 2>/dev/null | grep -qx ruby; then
+        echo "Ruby shim missing despite version being registered – running asdf reshim ruby"
+        asdf reshim ruby
+    fi
+fi
+
 maybe_install_ruby_as_fallback
 
 function get_current_version() {
