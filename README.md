@@ -5,12 +5,7 @@ Localbox is a collection of scripts and dotfiles intended to
 - Install various formatters, linters, devops tools and apps
 - Configure various applications and tools via dotfiles
 
-## Provisioning
-
-Process for provisioning the ubuntu desktop is taken in steps outlined
-below.
-
-### Preparation
+## Preparation
 
 ```bash
 sudo apt install -y make git
@@ -18,13 +13,13 @@ git clone https://github.com/stephenmoloney/localbox.git
 cd localbox
 ```
 
-### Provisioning
+## Provisioning
 
 ```bash
 make provision
 ```
 
-### Provisioning using environment versions
+## Provisioning using environment versions
 
 The recommended way to install particular versions of the the dependencies
 is to change the version specified in `.env`. However, it is possible to
@@ -42,7 +37,7 @@ To use default fallback versions and ignore `.env`
 make provision fallback_versions=true
 ```
 
-### Emulate installation locally
+## Emulate installation locally
 
 To emulate the installation process locally, ideally a VM is used.
 However, it is possible to emulate the installation process in a

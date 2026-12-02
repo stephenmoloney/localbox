@@ -136,6 +136,7 @@ function maybe_install_apt_pkgs_with_versions() {
     local pkg_version
     local installed_entry
     local i
+    local -a args=("$@")
 
     if [[ $# -eq 0 ]]; then
         echo "usage: maybe_install_apt_pkgs_with_versions pkg version [pkg version ...]"
@@ -149,9 +150,9 @@ function maybe_install_apt_pkgs_with_versions() {
 
     apt_installed="$(sudo apt list --installed 2>/dev/null)"
 
-    for ((i = 1; i <= $#; i += 2)); do
-        pkg="${!i}"
-        pkg_version="${@:i+1:1}"
+    for ((i = 0; i < $#; i += 2)); do
+        pkg="${args[${i}]}"
+        pkg_version="${args[$((i + 1))]}"
 
         if [[ "${pkg_version}" == "*" ]]; then
             if [[ -z "$(grep "^${pkg}/" <<<"${apt_installed}" 2>/dev/null || true)" ]]; then
