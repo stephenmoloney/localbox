@@ -66,27 +66,28 @@ DEBIAN_PKGS=(
     ["pipx"]="*"
     ["xsel"]="*"
 )
-GUI_APPS="fastfetch git-cola gitk gnome-browser-connector gnome-tweaks xsel"
+GUI_APPS=(fastfetch git-cola gitk gnome-browser-connector gnome-tweaks xsel)
 
 function has_no_gui() {
-    [[ -e /.dockerenv || -e /run/.containerenv ]] &&
-        return 0                                     # container
-    [[ $(systemd-detect-virt) != none ]] && return 0 # VM
+    [[ -e /.dockerenv || -e /run/.containerenv ]] && return 0
+    if command -v systemd-detect-virt &>/dev/null; then
+        [[ $(systemd-detect-virt) != none ]] && return 0
+    fi
     [[ -z $DISPLAY && -z $WAYLAND_DISPLAY ]] &&
         ! compgen -G '/tmp/.X11-unix/X*' >/dev/null &&
-        ! command -v gnome-shell &>/dev/null # no GUI present
+        ! command -v gnome-shell &>/dev/null
 }
 
-function requires_gui() {
-    local pkg="${1}"
+function is_gui_app() { # returns 0 if the package is a GUI application
+    local pkg="${1}" app
+    for app in "${GUI_APPS[@]}"; do
+        [[ "${app}" == "${pkg}" ]] && return 0
+    done
+    return 1
+}
 
-    if has_no_gui; then
-        if [[ -z "$(grep "${pkg}" <<<"${GUI_APPS}" 2>/dev/null || true)" ]]; then
-            echo "true"
-        else
-            echo "false"
-        fi
-    fi
+function skip_on_headless() {
+    has_no_gui && is_gui_app "${1}"
 }
 
 function main() {
@@ -96,7 +97,7 @@ function main() {
     local -a pinned=()
 
     for pkg in "${!DEBIAN_PKGS[@]}"; do
-        if [[ "$(requires_gui "${pkg}")" == "true" ]]; then
+        if skip_on_headless "${pkg}"; then
             continue
         fi
 
