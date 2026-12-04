@@ -1,56 +1,43 @@
 format = """
 $username\
-$hostname\
-$shlvl\
 $kubernetes\
+$container\
+$direnv\
 $directory\
 $git_branch\
 ${custom.git_user}\
-$git_commit\
-$git_state\
-$git_status\
-$hg_branch\
 $docker_context\
 $package\
-$cmake\
-$dart\
+$buf\
+$c\
+$cpp\
 $dotnet\
 $elixir\
-$elm\
 $erlang\
 $golang\
+$gradle\
 $helm\
 $java\
-$julia\
-$kotlin\
-$nim\
+$maven\
+$meson\
 $nodejs\
 $ocaml\
 $perl\
-$php\
-$purescript\
 $python\
+$raku\
+$rlang\
 $ruby\
 $rust\
 $scala\
-$swift\
 $terraform\
-$vagrant\
-$zig\
 $nix_shell\
 $conda\
-$memory_usage\
 $aws\
-$gcloud\
 $openstack\
 $env_var\
-$crystal\
 $cmd_duration\
 $line_break\
-$lua\
 $jobs\
-$battery\
-$time\
 $status\
 $shell\
 $character"""
@@ -65,12 +52,6 @@ error_symbol = "[✗](bold red) "
 [username]
 disabled = false
 format = "[$user]($style) "
-
-[hostname]
-disabled = true
-
-[shlvl]
-disabled = true
 
 [kubernetes]
 disabled = false
@@ -89,20 +70,8 @@ format = "| [$symbol$branch]($style) "
 disabled = false
 command = "echo -n '(' && git config user.email | tr -d '\n' && echo -n ')'"
 style = "bold purple"
-when = """([[ -d .git ]] && [[ $(git config user.email) != stephen@stephenmoloney.com ]])"""
+when = """([[ -d .git ]] && [[ $(git config user.email) != *stephen* ]])"""
 format = "[$output]($style) "
-
-[git_commit]
-disabled = true
-
-[git_state]
-disabled = true
-
-[git_status]
-disabled = true
-
-[hg_branch]
-disabled = true
 
 [docker_context]
 disabled = false
@@ -110,11 +79,14 @@ disabled = false
 [package]
 disabled = false
 
-[cmake]
-disabled = true
+[buf]
+disabled = false
 
-[dart]
-disabled = true
+[c]
+disabled = false
+
+[cpp]
+disabled = false
 
 [dotnet]
 disabled = false
@@ -122,13 +94,13 @@ disabled = false
 [elixir]
 disabled = false
 
-[elm]
-disabled = true
-
 [erlang]
 disabled = false
 
 [golang]
+disabled = false
+
+[gradle]
 disabled = false
 
 [helm]
@@ -137,14 +109,11 @@ disabled = false
 [java]
 disabled = false
 
-[julia]
-disabled = true
+[maven]
+disabled = false
 
-[kotlin]
-disabled = true
-
-[nim]
-disabled = true
+[meson]
+disabled = false
 
 [nodejs]
 disabled = false
@@ -156,13 +125,13 @@ disabled = false
 [perl]
 disabled = false
 
-[php]
-disabled = true
-
-[purescript]
-disabled = true
-
 [python]
+disabled = false
+
+[raku]
+disabled = false
+
+[rlang]
 disabled = false
 
 [ruby]
@@ -174,17 +143,8 @@ disabled = false
 [scala]
 disabled = false
 
-[swift]
-disabled = true
-
 [terraform]
 disabled = false
-
-[vagrant]
-disabled = true
-
-[zig]
-disabled = true
 
 [nix_shell]
 disabled = false
@@ -192,23 +152,16 @@ disabled = false
 [conda]
 disabled = false
 
-[memory_usage]
-disabled = true
-
 [aws]
 disabled = false
-
-[gcloud]
-disabled = true
 
 [openstack]
 disabled = false
 
 [env_var]
+# The bare [env_var] table renders nothing by itself; declare per-variable
+# sections such as [env_var.USER] to show an environment value.
 disabled = false
-
-[crystal]
-disabled = true
 
 [cmd_duration]
 disabled = false
@@ -218,17 +171,8 @@ min_time = 5_000
 [line_break]
 disabled = false
 
-[lua]
-disabled = true
-
 [jobs]
 disabled = false
-
-[battery]
-disabled = true
-
-[time]
-disabled = true
 
 [status]
 disabled = false
