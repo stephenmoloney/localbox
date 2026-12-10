@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 set -o errtrace
 
-SHFMT_VERSION_FALLBACK=3.13.1
+SHFMT_VERSION_FALLBACK=3.15.0
 
 # ******* Importing utils.sh as a source of common shell functions *******
 GITHUB_URL=https://raw.githubusercontent.com/stephenmoloney/localbox/master

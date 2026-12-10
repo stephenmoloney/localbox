@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 set -o errtrace
 
-JQ_VERSION_FALLBACK=1.7
+JQ_VERSION_FALLBACK=1.8.2
 
 # ******* Importing utils.sh as a source of common shell functions *******
 GITHUB_URL=https://raw.githubusercontent.com/stephenmoloney/localbox/master
