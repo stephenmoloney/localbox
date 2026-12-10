@@ -1,4 +1,4 @@
-#!/usr/bin/bash env
+#!/usr/bin/env bash
 # shellcheck disable=SC1091
 set -euo pipefail
 
@@ -31,11 +31,19 @@ GO_INSTALL_SCRIPT="${PROJECT_ROOT}/bin/install/go.sh"
 JQ_INSTALL_SCRIPT="${PROJECT_ROOT}/bin/install/jq.sh"
 RUST_INSTALL_SCRIPT="${PROJECT_ROOT}/bin/install/rust.sh"
 
-NODEJS_VERSION_FALLBACK=14.17.0
-YARN_VERSION_FALLBACK=1.22.10
-RUBY_VERSION_FALLBACK=4.0.5
+NODEJS_VERSION_FALLBACK=26.14.0
+YARN_VERSION_FALLBACK=1.22.22
+RUBY_VERSION_FALLBACK=4.0.6
 KUBECTL_VERSION_FALLBACK=1.37.3
 FLATPAK_VERSION_FALLBACK=latest
+
+# Prefer versions from .env when sourced (same pattern as rust_pkgs.sh);
+# the *_FALLBACK values above apply only when .env was skipped
+# (--use-fallback-versions=true)
+NODEJS_VERSION="${NODEJS_VERSION:-$NODEJS_VERSION_FALLBACK}"
+YARN_VERSION="${YARN_VERSION:-$YARN_VERSION_FALLBACK}"
+RUBY_VERSION="${RUBY_VERSION:-$RUBY_VERSION_FALLBACK}"
+KUBECTL_VERSION="${KUBECTL_VERSION:-$KUBECTL_VERSION_FALLBACK}"
 
 ASDF_RUBY_DEPS=(
     autoconf
@@ -146,8 +154,8 @@ function maybe_install_node_as_fallback() {
         maybe_install_apt_pkg "gpg" "*"
         maybe_install_apt_pkg "curl" "*"
         asdf plugin add nodejs
-        asdf install nodejs "${NODEJS_VERSION_FALLBACK}"
-        asdf set --home nodejs "${NODEJS_VERSION_FALLBACK}"
+        asdf install nodejs "${NODEJS_VERSION}"
+        asdf set --home nodejs "${NODEJS_VERSION}"
         node --version
     else
         echo "node version $(node --version) is already installed"
@@ -163,8 +171,8 @@ function maybe_install_yarn_as_fallback() {
         maybe_install_apt_pkg "gpg" "*"
         maybe_install_apt_pkg "curl" "*"
         asdf plugin add yarn
-        asdf install yarn "${YARN_VERSION_FALLBACK}"
-        asdf set --home yarn "${YARN_VERSION_FALLBACK}"
+        asdf install yarn "${YARN_VERSION}"
+        asdf set --home yarn "${YARN_VERSION}"
         yarn --version
     else
         echo "yarn version $(yarn --version) is already installed"
@@ -201,8 +209,8 @@ function maybe_install_ruby_as_fallback() {
         done
 
         asdf plugin add ruby
-        asdf install ruby "${RUBY_VERSION_FALLBACK}"
-        asdf set --home ruby "${RUBY_VERSION_FALLBACK}"
+        asdf install ruby "${RUBY_VERSION}"
+        asdf set --home ruby "${RUBY_VERSION}"
         ruby --version
     else
         echo "ruby version $(ruby --version) is already installed"
@@ -216,8 +224,8 @@ function maybe_install_kubectl_as_fallback() {
 
     if [[ -z "$(command -v kubectl)" ]]; then
         asdf plugin add kubectl
-        asdf install kubectl "${KUBECTL_VERSION_FALLBACK}"
-        asdf set --home kubectl "${KUBECTL_VERSION_FALLBACK}"
+        asdf install kubectl "${KUBECTL_VERSION}"
+        asdf set --home kubectl "${KUBECTL_VERSION}"
         kubectl version --short --client
     else
         echo "kubectl version $(kubectl version --short --client | cut -d' ' -f3) is already installed"

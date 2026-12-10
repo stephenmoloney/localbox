@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 set -o errtrace
 
-FLATPAK_VERSION_FALLBACK="*"
+FLATPAK_VERSION_FALLBACK="latest"
 FREEDESKTOP_VERSION_FALLBACK=24.08
 
 # ******* Importing utils.sh as a source of common shell functions *******
