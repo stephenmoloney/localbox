@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: git checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: prepare
         run: |
           sudo apt update -y -qq
@@ -50,11 +50,11 @@ jobs:
       specs: ${{ steps.set-test-matrix-vars.outputs.specs }}
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: set-test-matrix-vars
         run: |
-          specs="$(ls -A ./spec/bin | sed 's/_spec//g' | sed 's/\.sh//g' | jq -R | jq -cs)" &&
-          echo "::set-output name=specs::${specs}"
+          specs="$(ls -A ./spec/bin | sed 's/_spec//g' | sed 's/\.sh//g' | jq -R | jq -cs)"
+          echo "specs=${specs}" >> "${GITHUB_OUTPUT}"
   # Integration tests for bin/install/*.sh scripts (incomplete coverage)
   tests:
     name: test
@@ -77,7 +77,7 @@ jobs:
         test_spec: ${{ fromJson(needs.set-test-matrix-vars.outputs.specs) }}
     steps:
       - name: git checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: prepare
         run: >
           source ./ci/provision_emulate.sh &&
@@ -118,7 +118,7 @@ jobs:
           - false
     steps:
       - name: git checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: provision
         run: >
           echo $PWD &&

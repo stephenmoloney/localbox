@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 set -o errtrace
 
-NERDFONTS_VERSION_FALLBACK=3.4.0
+NERDFONTS_VERSION_FALLBACK=3.5.1
 
 NERD_FONTS_FOR_INSTALLATION=(
     UbuntuMono
