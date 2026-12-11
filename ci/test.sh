@@ -12,12 +12,12 @@ function build_docker_image() {
 
 function run_job() {
     local spec_path="${1}"
+    local exit_code
 
     echo "Executing spec ${spec_path}"
     docker run \
         --rm \
         -i \
-        --kernel-memory=8g \
         --cpus=4 \
         -v "${PWD}":/localbox \
         --user ubuntu \
@@ -25,23 +25,41 @@ function run_job() {
         shellspec \
         --shell bash \
         --log-file "/localbox/${spec_path}.log" \
-        "${spec_path}"
+        "${spec_path}" </dev/null
+    exit_code=$?
 
     echo "Finished executing spec ${spec_path}"
+    return "${exit_code}"
 }
 export -f run_job
 
 function serial_execution() {
-    local spec_files
+    local spec
     local exit_code
+    local -a spec_list
+    local -a failed_specs=()
 
-    while IFS=' ' read -r -a spec_files; do
-        echo "Executing test ${spec_files[0]}"
-        run_job "${spec_files[0]}"
-        exit_code=$?
-        echo "Finished executing test ${spec_files[0]}"
+    spec_list=($(ls -A ./spec/bin/*.sh))
+
+    for spec in "${spec_list[@]}"; do
+        echo "Executing test ${spec}"
+        if run_job "${spec}"; then
+            exit_code=0
+        else
+            exit_code=$?
+            failed_specs+=("${spec}")
+        fi
+        echo "Finished executing test ${spec}"
         echo "Exit code: ${exit_code}"
-    done < <(ls -A ./spec/bin/*.sh)
+    done
+
+    if [[ "${#failed_specs[@]}" -gt 0 ]]; then
+        echo "FAILED specs:" >/dev/stderr
+        for spec in "${failed_specs[@]}"; do
+            echo "  ${spec}" >/dev/stderr
+        done
+        return 1
+    fi
 }
 
 function execute_tests() {
