@@ -9,11 +9,13 @@ DEBIAN_PKGS_TEST=(
     ["dialog"]="*"
     ["converseen"]="*"
     ["exuberant-ctags"]="*"
+    ["fonts-noto-color-emoji"]="*"
     ["jdupes"]="*"
     ["git"]="*"
     ["gitk"]="*"
     ["git-cola"]="*"
     ["gnome-tweaks"]="*"
+    ["gnome-browser-connector"]="*"
     ["gnupg"]="*"
     ["httpie"]="*"
     ["inxi"]="*"
@@ -33,20 +35,22 @@ DEBIAN_PKGS_TEST=(
     ["qrencode"]="*"
     ["scdaemon"]="*"
     ["scrcpy"]="*"
+    ["tesseract-ocr"]="*"
     ["tmux"]="*"
     ["tree"]="*"
     ["unzip"]="*"
     ["wget"]="*"
+    ["pipx"]="*"
     ["xsel"]="*"
 )
 
 function setup_install() {
-    . "${PWD}/bin/install/debian_pkgs.sh" 2>/dev/null
+    "${PWD}/bin/install/debian_pkgs.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 
 function setup_uninstall() {
-    . "${PWD}/bin/uninstall/debian_pkgs.sh" 2>/dev/null
+    "${PWD}/bin/uninstall/debian_pkgs.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 

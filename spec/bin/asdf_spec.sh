@@ -15,26 +15,27 @@ EXPECTED_ASDF_FALLBACK_VERSION="$(
 function setup_install() {
     local version="${1:-}"
     if [[ -z "${version}" ]]; then
-        . "${PWD}/bin/install/asdf.sh" 2>/dev/null
+        "${PWD}/bin/install/asdf.sh" 2>/dev/null
     else
-        . "${PWD}/bin/install/asdf.sh" "${version}" 2>/dev/null
+        "${PWD}/bin/install/asdf.sh" "${version}" 2>/dev/null
     fi
     echo "${FUNCNAME[0]} complete"
 }
 
 function setup_uninstall() {
-    . "${PWD}/bin/install/asdf.sh" 2>/dev/null
-    . "${PWD}/bin/uninstall/asdf.sh" 2>/dev/null
+    "${PWD}/bin/install/asdf.sh" 2>/dev/null
+    "${PWD}/bin/uninstall/asdf.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 
 function asdf_version() {
-    asdf --version | \
-        cut -d' ' -f2 | \
-        tr -d "v" | \
-        rev | \
-        cut -d'-' -f2 | \
-        rev
+    # extract the x.y.z version regardless of the surrounding output format
+    # (handles both "v0.19.0" and "asdf version v0.20.2 (revision abc123)");
+    # propagate asdf's own failure (e.g. command not found) instead of
+    # letting the pipeline's last command (head) mask it
+    local out
+    out="$(asdf --version)" || return 1
+    grep -oE '[0-9]+\.[0-9]+\.[0-9]+' <<<"${out}" | head -1
 }
 
 Describe 'asdf installation with fallback version'
@@ -49,11 +50,11 @@ Describe 'asdf installation with fallback version'
 End
 
 Describe 'asdf installation with specified version'
-	BeforeAll "setup_install 0.7.8"
+	BeforeAll "setup_install 0.19.0"
 
 	It 'verified specified version of asdf is present'
 		When call asdf_version
-		The stdout should equal "0.7.8"
+		The stdout should equal "0.19.0"
 		The stderr should be blank
 		The status should be success
 	End

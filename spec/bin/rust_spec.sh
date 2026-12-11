@@ -14,14 +14,14 @@ EXPECTED_RUST_VERSION_FALLBACK="$(
 
 function setup_install() {
     local version="${1:-}"
-	echo "Starting setup_install"
+    echo "Starting ${FUNCNAME[0]}"
     if [[ -z "${version}" ]]; then
-        . "${PWD}/bin/install/rust.sh" 2>/dev/null
+        "${PWD}/bin/install/rust.sh" 2>/dev/null
     else
-        . "${PWD}/bin/install/rust.sh" "${version}" 2>/dev/null
+        "${PWD}/bin/install/rust.sh" "${version}" 2>/dev/null
     fi
     source "${HOME}/.cargo/env"
-	echo "Setup complete"
+    echo "Setup complete"
 }
 
 function setup_uninstall() {
@@ -98,7 +98,7 @@ Describe 'Rust installation removes rust and rustup'
         The status should be failure
     End
     It 'uninstalls rustc'
-        When call rustc_version
+        When call rust_version
         The stderr should include "command not found"
         The status should be failure
     End
