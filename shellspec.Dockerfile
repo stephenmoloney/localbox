@@ -1,4 +1,4 @@
-FROM shellspec/shellspec-debian:0.28.1 as upstream
+FROM shellspec/shellspec-debian:0.28.1 AS upstream
 
 FROM ubuntu:26.04
 
@@ -11,20 +11,20 @@ ENV \
     # PATH="${PATH}:/home/ubuntu/.local/lib/shellspec"
 
 RUN \
-    apt update -y -qq && \
-    apt install -y sudo curl git && \
+    apt-get update -y -qq && \
+    apt-get install -y sudo curl git && \
     mkdir -p /home/ubuntu && \
-    groupadd -r ubuntu && \
-    adduser \
+    (getent group ubuntu >/dev/null || groupadd -r ubuntu) && \
+    (id -u ubuntu >/dev/null 2>&1 || adduser \
         --ingroup ubuntu \
         --disabled-password \
         --shell /bin/bash \
         --gecos "ubuntu" \
         --home /home/ubuntu \
-    ubuntu && \
+    ubuntu) && \
     usermod -a -G sudo ubuntu && \
     echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" >> /etc/sudoers && \
-    sudo chown -R ubuntu:ubuntu /home/ubuntu
+    chown -R ubuntu:ubuntu /home/ubuntu
 
 USER ubuntu
 

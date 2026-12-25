@@ -17,16 +17,16 @@ EXPECTED_DOCKER_FALLBACK_VERSION="$(
 function setup_install() {
     local version="${1:-}"
     if [[ -z "${version}" ]]; then
-        . "${PWD}/bin/install/docker.sh" 2>/dev/null
+        "${PWD}/bin/install/docker.sh" 2>/dev/null
     else
-        . "${PWD}/bin/install/docker.sh" "${version}" 2>/dev/null
+        "${PWD}/bin/install/docker.sh" "${version}" 2>/dev/null
     fi
     echo "${FUNCNAME[0]} complete"
 }
 
 function setup_uninstall() {
-    . "${PWD}/bin/install/docker.sh" 2>/dev/null
-    . "${PWD}/bin/uninstall/docker.sh" 2>/dev/null
+    "${PWD}/bin/install/docker.sh" 2>/dev/null
+    "${PWD}/bin/uninstall/docker.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 
