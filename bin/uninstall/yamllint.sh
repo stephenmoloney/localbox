@@ -5,7 +5,7 @@ set -o errtrace
 
 function uninstall_yamllint() {
     if [[ -n "$(command -v yamllint)" ]]; then
-        pipx uninstall --force yamllint
+        pipx uninstall yamllint
     fi
 }
 

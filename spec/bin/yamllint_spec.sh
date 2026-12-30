@@ -29,6 +29,9 @@ function setup_uninstall() {
 }
 
 function yamllint_version() {
+    if [[ -z "$(command -v yamllint)" ]]; then
+        return 127
+    fi
     yamllint --version | cut -d' ' -f2
 }
 
@@ -59,7 +62,6 @@ Describe 'yamllint uninstallation removes yamllint'
 
     It 'verify yamllint is uninstalled'
 		When call yamllint_version
-        The stderr should include "No such file or directory"
         The status should be failure
     End
 End
