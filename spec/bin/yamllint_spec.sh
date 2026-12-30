@@ -15,20 +15,23 @@ EXPECTED_YAMLLINT_FALLBACK_VERSION="$(
 function setup_install() {
     local version="${1:-}"
     if [[ -z "${version}" ]]; then
-        . "${PWD}/bin/install/yamllint.sh" 2>/dev/null
+        "${PWD}/bin/install/yamllint.sh" 2>/dev/null
     else
-        . "${PWD}/bin/install/yamllint.sh" "${version}" 2>/dev/null
+        "${PWD}/bin/install/yamllint.sh" "${version}" 2>/dev/null
     fi
     echo "${FUNCNAME[0]} complete"
 }
 
 function setup_uninstall() {
-    . "${PWD}/bin/install/yamllint.sh" 2>/dev/null
-    . "${PWD}/bin/uninstall/yamllint.sh" 2>/dev/null
+    "${PWD}/bin/install/yamllint.sh" 2>/dev/null
+    "${PWD}/bin/uninstall/yamllint.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 
 function yamllint_version() {
+    if [[ -z "$(command -v yamllint)" ]]; then
+        return 127
+    fi
     yamllint --version | cut -d' ' -f2
 }
 
@@ -59,7 +62,6 @@ Describe 'yamllint uninstallation removes yamllint'
 
     It 'verify yamllint is uninstalled'
 		When call yamllint_version
-        The stderr should include "No such file or directory"
         The status should be failure
     End
 End

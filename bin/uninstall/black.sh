@@ -5,7 +5,7 @@ set -o errtrace
 
 function uninstall_black() {
     if [[ -n "$(command -v black)" ]]; then
-        pipx uninstall --force black
+        pipx uninstall black
     fi
 }
 

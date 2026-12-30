@@ -5,7 +5,7 @@ set -o errtrace
 
 function uninstall_pdf2odt() {
     if [[ -n "$(command -v pdf2odt)" ]]; then
-        pipx uninstall --force pdf2odt
+        pipx uninstall pdf2odt
     fi
 }
 

@@ -5,6 +5,14 @@ CALLER_RELATIVE_PATH="$(echo "${BASH_SOURCE[0]:-}" | sed "s/$(basename "${BASH_S
 export TZ=${TZ:-Etc/UTC}
 export DEBIAN_FRONTEND=noninteractive
 
+# fetch_remote <url> <dest-file>: curl with retries for transient errors (5xx etc.)
+function fetch_remote() {
+    local url="${1}"
+    local dest_file="${2}"
+
+    curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL "${url}" -o "${dest_file}"
+}
+
 function project_root() {
     local script_relative_to_root=../
 

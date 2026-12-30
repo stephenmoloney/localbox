@@ -59,7 +59,7 @@ function install_cosign() {
     if [[ "$(get_current_version 2>/dev/null || true)" != "${version}" ]]; then
         pushd "$(mktemp --directory)" || exit
         GOOS="$(go env GOOS)" \
-        GOARCH="$(go env GOARCH)" \
+            GOARCH="$(go env GOARCH)" \
             go install "github.com/sigstore/cosign/v2/cmd/cosign@v${version}"
         sudo mv "${GOPATH}/bin/cosign" /usr/local/bin/cosign
         popd || exit

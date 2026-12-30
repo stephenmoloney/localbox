@@ -5,7 +5,7 @@ set -o errtrace
 
 function uninstall_diagrams() {
     if [[ -n "$(command -v diagrams)" ]]; then
-        pipx uninstall --force diagrams
+        pipx uninstall diagrams
     fi
 }
 

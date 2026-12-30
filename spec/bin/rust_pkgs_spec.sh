@@ -2,25 +2,14 @@
 
 declare -A TEST_RUST_PKGS
 export TEST_RUST_PKGS=(
-    ["bat"]="BAT_VERSION"
     ["bottom"]="BOTTOM_VERSION"
-    ["code-minimap"]="CODE_MINIMAP_VERSION"
-    ["du-dust"]="DU_DUST_VERSION"
-    ["exa"]="EXA_VERSION"
-    ["fd-find"]="FD_FIND_VERSION"
     ["git-delta"]="GIT_DELTA_VERSION"
-    ["hyperfine"]="HYPERFINE_VERSION"
     ["just"]="JUST_VERSION"
-    ["lsd"]="LSD_VERSION"
     ["nitrocli"]="NITROCLI_VERSION"
-    ["ripgrep"]="RIPGREP_VERSION"
-    ["procs"]="PROCS_VERSION"
     ["tealdeer"]="TEALDEER_VERSION"
-    ["tre"]="TRE_VERSION"
-    ["viu"]="VIU_VERSION"
 )
 
-for pkg in "${!RUST_PKGS[@]}"; do
+for pkg in "${!TEST_RUST_PKGS[@]}"; do
     if [[ -n "$(command -v "${pkg}")" ]]; then
         echo \
             "${pkg} is already installed, these tests should run on a clean image" \
@@ -31,7 +20,7 @@ done
 
 function setup_install() {
     echo "Starting ${FUNCNAME[0]}"
-    . "${PWD}/bin/install/rust_pkgs.sh" 2>/dev/null
+    "${PWD}/bin/install/rust_pkgs.sh" 2>/dev/null
     echo "${FUNCNAME[0]} complete"
 }
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1091
 set -euo pipefail
 trap "set +eu" EXIT
 
@@ -14,13 +15,16 @@ else
         sudo apt update -y -qq
         sudo apt install -y -qq curl
     fi
+    _tmp_utils="$(mktemp)"
     echo "Falling back to remote script ${GITHUB_URL}/bin/utils.sh"
-    if curl -sIf -o /dev/null ${GITHUB_URL}/bin/utils.sh; then
-        source <(curl -s "${GITHUB_URL}/bin/utils.sh")
+    if curl --retry 5 --retry-all-errors --retry-delay 3 -fsSL "${GITHUB_URL}/bin/utils.sh" -o "${_tmp_utils}"; then
+        source "${_tmp_utils}"
     else
-        echo "${GITHUB_URL}/bin/utils.sh does not exist" >/dev/stderr
+        echo "${GITHUB_URL}/bin/utils.sh could not be fetched" >/dev/stderr
+        rm -f "${_tmp_utils}"
         return 1
     fi
+    rm -f "${_tmp_utils}"
 fi
 # ************************************************************************
 PROJECT_ROOT="$(project_root)"
@@ -192,11 +196,19 @@ function emulate_ci() {
 
 function install_shellspec() {
     local version="${1:-$SHELLSPEC_VERSION}"
+    local _tmp_installer
 
     maybe_install_apt_pkg curl "*"
 
-    curl -fsSL https://git.io/shellspec |
-        sh -s -e "${version}" --yes
+    _tmp_installer="$(mktemp)"
+    if fetch_remote "https://git.io/shellspec" "${_tmp_installer}"; then
+        sh -e "${_tmp_installer}" "${version}" --yes
+    else
+        echo "https://git.io/shellspec could not be fetched" >/dev/stderr
+        rm -f "${_tmp_installer}"
+        return 1
+    fi
+    rm -f "${_tmp_installer}"
 
     export PATH="${PATH}:${HOME}/.local/bin"
 }
